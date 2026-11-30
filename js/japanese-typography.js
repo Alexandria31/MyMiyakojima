@@ -4,7 +4,11 @@
   const punctuation = /^[\s\p{Punctuation}]+$/u;
   const segmenter = new Intl.Segmenter('ja', { granularity: 'grapheme' });
   let timer;
-  const observer = new MutationObserver(schedule);
+  const observer = new MutationObserver(records => {
+    // Weather, animation and counter updates should not reflow every paragraph.
+    if (records.some(record => record.target.parentElement?.closest('main') ||
+        (record.target instanceof Element && record.target.closest('main')))) schedule();
+  });
   const observe = () => observer.observe(document.body, { childList: true, characterData: true, subtree: true });
 
   function keepJapaneseEndingsTogether() {

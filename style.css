@@ -17858,7 +17858,17 @@ body.island-refresh main > section.island-agenda {
 
 /* Preserve natural Japanese breaks; keep measured one-character endings together. */
 [lang="ja"] { line-break: strict; }
-.jp-keep-tail { display: inline !important; white-space: nowrap !important; word-break: normal !important; font: inherit; color: inherit; }
+.jp-keep-tail { display: inline !important; white-space: nowrap !important; word-break: normal !important; font: inherit !important; color: inherit !important; letter-spacing: inherit !important; margin: 0 !important; padding: 0 !important; }
+/* Shared media and text boundaries, without changing individual page palettes. */
+main, main *, main *::before, main *::after { box-sizing: border-box; }
+main img { max-width: 100%; }
+main :is(video, iframe) { max-width: 100%; }
+main :is(p, h1, h2, h3, li) { overflow-wrap: break-word; }
+main [lang="ja"] { word-break: normal; line-break: strict; }
+main :is(.recommend-grid, .island-discovery-grid) > * { min-width: 0; }
+@media (hover: none) {
+  main .site-image-motion { transform: none !important; }
+}
 @media (max-width: 600px) {
   body.spotlight-page .language-jump {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;

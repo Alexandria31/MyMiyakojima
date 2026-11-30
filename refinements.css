@@ -215,7 +215,19 @@ body.collaborations-page .feature-cta-text { max-width: 680px; font-size: 1rem; 
 
 /* Late-autumn guide polish; portrait palettes and the main menu stay intact. */
 body.refined-controls .recommend-card { padding: 28px 24px; border: 1px solid #d5e3dc; border-radius: 8px; background: #fbfdfc; box-shadow: 0 4px 16px #183a2e07; }
-body.refined-controls .recommend-image { border-radius: 6px; }
+body.refined-controls .recommend-image { border-radius: 6px; height: auto; aspect-ratio: 3 / 2; flex: none; }
+body.refined-controls .recommend-image > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+body.refined-controls .recommend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+body.refined-controls .recommend-card { min-width: 0; position: relative; display: flex; flex-direction: column; align-items: stretch; }
+body.refined-controls .recommend-card > .learn-more { align-self: center; margin-top: auto; }
+body.refined-controls .recommend-card .recommend-logo-badge { position: static; align-self: center; margin: 16px auto 0; max-width: 100px; height: auto; }
+body.refined-controls main :is(p, h1, h2, h3, li) { overflow-wrap: break-word; }
+body.refined-controls main :is(.visitor-summary, .related-discoveries, .island-area-browser) { max-width: 100%; }
+body.refined-controls main :is(.visitor-summary, .related-discoveries) img { max-width: 100%; }
+@media (max-width: 768px) {
+  body.refined-controls .recommend-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  body.refined-controls .recommend-card { padding: 22px 20px; }
+}
 body.refined-controls .recommend-card:hover { box-shadow: 0 8px 24px #183a2e12; }
 body.refined-controls .recommend-card .learn-more { min-width: 138px; }
 body.refined-controls .visitor-summary { padding: 22px 0; background: transparent; border-block: 1px solid #cbdcd4; }
