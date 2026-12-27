@@ -14248,7 +14248,7 @@ body.guruguru-spotlight .guruguru-hero .artist-name span {
 .recommended-section .recommend-card.fade-up.show.active,
 .recommended-section .recommend-card.fade-up.active {
   opacity: 1 !important;
-  transform: translateY(0) !important;
+  translate: 0 0;
   transition-property: transform, box-shadow, background !important;
 }
 

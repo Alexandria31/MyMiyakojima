@@ -1,0 +1,18 @@
+{
+  "checked": "2026-12-27",
+  "portrait": "User-supplied December bundle and privacy-cropped photo. Shop name, opening hours and contact details deliberately not inferred.",
+  "patric": "https://docs.google.com/document/d/1pQTFwF-TAlmExFZW2hARATdcfyrAmCd9ZtjBNtdND3w/mobilebasic",
+  "patricPublicWebsite": "https://ilovemiyakojima.jp/",
+  "events": [
+    "https://www.seawoodhotel.com/2026/09/info_20260915.html",
+    "THE SURF: user-supplied Tourism Association bulletin dated 2026-12-14; telephone reservations only, no unverified Instagram inferred",
+    "https://event.amnibus.com/lycoris-recoil-blueturtle-2026/",
+    "https://www.rosewoodhotels.com/en/miyakojima/discover/holiday-at-rosewood",
+    "https://www.watabe-wedding.co.jp/company/press/info/202612245722.html"
+  ],
+  "heldBack": ["Shimafuga sale: public status not confirmed", "Past Christmas events", "Association member-only occasions"],
+  "photography": [
+    {"files":"images/maehama-winter-edit-*.webp","photographer":"Junyu-K","license":"CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:202408_Yonaha_Maehama_Beach_around_11_o%27clock_in_summer_(JK-DSC0765).jpg","changes":"Resized and converted to WebP. CSS display crops. Derivatives licensed CC BY-SA 4.0."},
+    {"files":"images/irabu-winter-edit-*.webp","photographer":"Raita Futo","license":"CC BY 2.0","source":"https://commons.wikimedia.org/wiki/File:Irabu_Bridge_(52204268486).jpg","changes":"Resized and converted to WebP. CSS display crops."}
+  ]
+}

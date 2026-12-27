@@ -527,7 +527,7 @@ function updateIslandCalendar() {
 
   eventCards.forEach(card => {
     const dateText = card.dataset.eventDate;
-    const eventDate = new Date(`${dateText}T00:00:00`);
+    const eventDate = new Date(`${card.dataset.eventStart || dateText}T00:00:00`);
     const endDate = new Date(`${card.dataset.eventEnd || dateText}T00:00:00`);
 
     if (Number.isNaN(eventDate.getTime())) return;
@@ -557,8 +557,8 @@ function updateIslandCalendar() {
       let japanese = "開催予定";
 
       if (dayDifference <= 0) {
-        english = "Today";
-        japanese = "本日開催";
+        english = card.dataset.eventStart ? "Now On" : "Today";
+        japanese = card.dataset.eventStart ? "開催・受付中" : "本日開催";
       } else if (dayDifference === 1) {
         english = "Tomorrow";
         japanese = "明日開催";
@@ -1275,7 +1275,7 @@ function recordRecentlyViewed() {
 }
 
 function renderRecentlyViewed() {
-  const homepageAnchor = document.querySelector(".island-calendar");
+  const homepageAnchor = document.querySelector("#islandFinds");
   if (!homepageAnchor || getCurrentPageName() !== "index.html") return;
 
   const recent = readStoredJson(recentPlacesKey, [])
@@ -1288,14 +1288,14 @@ function renderRecentlyViewed() {
   section.className = "recently-viewed fade-up active show";
   section.innerHTML = `
     <div class="recently-viewed-heading">
-      <p class="freshness-kicker">Continue Exploring<span class="jp">島めぐりの続きを</span></p>
-      <h2>Recently Viewed<span>最近見た場所</span></h2>
+      <p class="freshness-kicker">Continue Exploring<span class="jp" lang="ja">島めぐりの続きを</span></p>
+      <h2>Recently Viewed<span lang="ja">最近見た場所</span></h2>
     </div>
     <div class="recently-viewed-grid">
       ${recent.map(listing => `
         <a href="${listing.href}" class="recent-place">
           <img src="${listing.image}" alt="${listing.name}">
-          <span><strong>${listing.name}</strong><small>${listing.nameJp}</small></span>
+          <span><strong>${listing.name}</strong><small lang="ja">${listing.nameJp}</small></span>
         </a>
       `).join("")}
     </div>
@@ -1496,8 +1496,8 @@ function updateWeekendEdit() {
   const event = section.querySelector("[data-weekend-event]");
   const weekend = event && japanDate <= event.dataset.eventDate;
   const title = section.querySelector("h2");
-  title.innerHTML = japanDate.startsWith("2026-11")
-    ? 'November, at Your Pace<span lang="ja">自分のペースで楽しむ、11月の島</span>'
+  title.innerHTML = japanDate.startsWith("2026-12")
+    ? 'December, at Your Pace<span lang="ja">自分のペースで楽しむ、12月の島</span>'
     : 'A Little Time on Miyakojima<span lang="ja">自分のペースで島時間</span>';
   section.querySelector("[data-weekend-fallback]").hidden = weekend;
   if (event) event.hidden = !weekend;

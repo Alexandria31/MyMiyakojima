@@ -28,7 +28,7 @@ const islandListingDetails = {
   "ggs.html": { area: "island", facts: [["No standalone shop; sold through stockists", "実店舗はなく、委託販売店でお取り扱い"]] },
   "guruguru-glass.html": { area: "island", facts: [["Workshops by reservation via DM or phone", "ワークショップはDMまたは電話での予約制"]] },
   "laso-laso.html": { area: "hirara" },
-  "miyakojima-tours.html#ilove-miyakojima": { area: "north", facts: [["Book directly · up to 10 guests", "直接予約・最大10名まで"]] }
+  "miyakojima-tours.html#ilove-miyakojima": { area: "north", facts: [["Book online · max 9 adults; kids count as half", "公式サイトで予約・大人最大9名、お子様は半分として計算"]] }
 };
 
 function islandPair(en, ja) {

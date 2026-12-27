@@ -35,6 +35,8 @@ const forecast = {
     await page.waitForTimeout(1100);
     const after = await dock.boundingBox();
     if (Math.abs(before.x - after.x) > 1 || Math.abs(before.y - after.y) > 1) failures.push({ width, drifting: true });
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(150);
     await page.evaluate(() => window.scrollTo({ top: 1000, behavior: 'instant' }));
     await page.waitForTimeout(300);
     if (width < 761 && !await dock.evaluate(x => x.classList.contains('is-compact'))) failures.push({ width, compact: false });
