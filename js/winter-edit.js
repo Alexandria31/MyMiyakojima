@@ -96,6 +96,41 @@
     filter();
   }
 
+  const yearTabs = [...document.querySelectorAll('.next-year-tabs [role="tab"]')];
+  if (yearTabs.length) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const panels = [...document.querySelectorAll('.next-year-panel')];
+    let transition;
+    function selectYear(tab) {
+      transition?.cancel();
+      yearTabs.forEach(item => {
+        const selected = item === tab;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+      });
+      const id = tab.getAttribute('aria-controls');
+      panels.forEach(panel => { panel.hidden = panel.id !== id; });
+      const panel = document.getElementById(id);
+      if (panel && !reduced.matches && panel.animate) {
+        transition = panel.animate([{opacity:.85, translate:'0 6px'}, {opacity:1, translate:'0 0'}], {duration:260,easing:'ease-out'});
+        transition.id = 'year-preview';
+      }
+      document.dispatchEvent(new Event('island:contentchange'));
+    }
+    yearTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectYear(tab));
+      tab.addEventListener('keydown', event => {
+        if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? yearTabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + yearTabs.length) % yearTabs.length;
+        selectYear(yearTabs[next]);
+        yearTabs[next].focus();
+      });
+    });
+    reduced.addEventListener('change', () => transition?.cancel());
+    window.addEventListener('pageshow', () => transition?.cancel());
+  }
+
   const photos = [...document.querySelectorAll('.akira-photo img, .hitotsuki-gallery img, .wedding-wide img')].filter(image => !image.closest('a'));
   if (photos.length && typeof HTMLDialogElement !== 'undefined') {
     const dialog = document.createElement('dialog');

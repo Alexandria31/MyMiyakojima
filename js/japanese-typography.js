@@ -63,5 +63,6 @@
   window.addEventListener('resize', schedule, { passive: true });
   window.addEventListener('pageshow', schedule);
   document.addEventListener('toggle', schedule, true);
+  document.addEventListener('island:contentchange', schedule);
   observe();
 })();

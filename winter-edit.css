@@ -126,11 +126,15 @@ body.home-revamp.island-refresh main > section.recently-viewed { display: block 
 .tour-price-list dd { margin: 0; white-space: nowrap; font-weight: 650; }
 .tour-guide-highlights span { line-height: 1.6; }
 .tour-listing-copy .mini-tag > span { display: block; }
-.portrait-akira-feature { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); align-items: center; gap: 64px; padding: 30px 0; border-block: 1px solid var(--akira-border); color: var(--akira-ink); text-decoration: none; }
-.portrait-akira-feature figure { margin: 0; background: var(--akira-wash); }
+.portrait-akira-feature { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr); align-items: stretch; gap: 0; padding: 0; border: 1px solid #b5c7ca; border-radius: 6px; overflow: hidden; color: #f8f8f1; background: #203e52; text-decoration: none; }
+.portrait-akira-feature figure { margin: 0; padding: 20px; background: #e4eeea; }
 .portrait-akira-feature img { width: 100%; height: 560px; object-fit: contain; }
-.portrait-akira-feature h3 { font-size: 2rem; line-height: 1.35; margin: 16px 0; color: var(--akira-ink); }
+.portrait-akira-feature > div { align-self: center; padding: 40px; text-align: left; }
+.portrait-akira-feature h3 { font-size: 2rem; line-height: 1.35; margin: 16px 0; color: #f8f8f1; }
 .portrait-akira-feature h3 > span { display: block; font-size: 1.2rem; margin-top: 14px; }
+.portrait-akira-feature :is(.akira-feature-name,p) { color: #f8f8f1; }
+.portrait-akira-feature .edit-text-link { color: #c9e6d8; }
+.portrait-akira-feature:hover .edit-text-link, .portrait-akira-feature:focus-visible .edit-text-link { color: #e5f3ea; }
 .akira-feature-name { font-size: 1.25rem; font-weight: 650; }
 .akira-feature-name > span { display: block; font-size: 1.1rem; }
 .akira-portrait main { width: min(1120px,calc(100% - 48px)); margin: 48px auto; }
@@ -149,7 +153,8 @@ body.home-revamp.island-refresh main > section.recently-viewed { display: block 
 .akira-section-label { font-size: .95rem; color: var(--akira-ink); line-height: 1.8; }
 .akira-section-label span { display: block; }
 .akira-closing { padding: 48px 0; border-top: 1px solid var(--akira-border); text-align: center; color: var(--akira-ink); }
-.akira-portrait .edit-eyebrow, .portrait-akira-feature .edit-eyebrow { color: var(--akira-ink); }
+.akira-portrait .edit-eyebrow { color: var(--akira-ink); }
+.portrait-akira-feature .edit-eyebrow { color: #c9e6d8; border-left: 3px solid #d4b766; padding-left: 14px; }
 .akira-closing > p { font-size: 1.8rem; line-height: 1.5; }
 .akira-closing > p > span { display: block; font-size: 1.2rem; margin-top: 18px; }
 .akira-closing a { margin: 12px 18px; text-align: left; }
@@ -193,7 +198,8 @@ body.home-revamp.island-refresh main > section.recently-viewed { display: block 
   .tour-price-list { grid-template-columns: 1fr; }
   .tour-price-list > div { align-items: start; }
   .tour-price-list dd { padding-top: 4px; }
-  .portrait-akira-feature { grid-template-columns: 1fr; gap: 28px; }
+  .portrait-akira-feature { grid-template-columns: 1fr; gap: 0; }
+  .portrait-akira-feature > div { padding: 28px 24px; }
   .portrait-akira-feature img { height: 420px; }
   .portrait-akira-feature h3 { font-size: 1.7rem; }
   .akira-portrait main { width: calc(100% - 40px); margin-top: 32px; }
@@ -211,6 +217,43 @@ body.home-revamp.island-refresh main > section.recently-viewed { display: block 
   body.home-revamp.island-refresh .mm25-creative-akira { grid-template-columns: 48px minmax(0,1fr) 12px; gap: 6px 10px; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } .plan-result img { transition: none; } }
+
+body.home-revamp.island-refresh .mm25-current-board.next-year-edit { display: block; width: 100%; max-width: none; margin: 64px 0; padding: 48px max(24px,calc((100% - 1120px)/2)); border-block: 1px solid #c2d5c9; border-radius: 0; background: #edf3ef; color: #244d41; }
+.next-year-heading { max-width: 740px; margin-bottom: 32px; text-align: left; }
+.next-year-heading h2 { font-size: 1.9rem; line-height: 1.4; margin: 12px 0 20px; color: #244d41; }
+.next-year-heading h2 > span { display: block; font-size: 1.2rem; margin-top: 8px; }
+.next-year-heading p > span { display: block; }
+.next-year-heading .edit-eyebrow { color: #3c6656; }
+.next-year-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-bottom: 1px solid #b9cfc0; margin-bottom: 30px; }
+.next-year-tabs button { display: grid; gap: 6px; align-content: start; min-height: 112px; padding: 16px 18px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; color: #486458; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.next-year-tabs button > span { font-size: .8rem; color: #6f8c7c; font-weight: 400; }
+.next-year-tabs small { font-size: .95rem; line-height: 1.7; font-weight: 450; }
+.next-year-tabs [aria-selected="true"] { border-bottom-color: #3e7056; background: #e0ece4; color: #1f4b38; }
+.next-year-tabs [aria-selected="true"] > span { color: #975344; }
+.next-year-panel { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 42px; align-items: center; min-height: 410px; }
+.next-year-panel figure { margin: 0; background: #e2ebe5; }
+.next-year-panel img { width: 100%; height: 330px; object-fit: cover; }
+#year-panel-people img { object-fit: contain; }
+.next-year-panel figcaption { padding: 14px 18px; font-size: .9rem; line-height: 1.8; color: #3e5e4b; }
+.next-year-panel figcaption > span { display: block; }
+.next-year-copy { text-align: left; }
+.next-year-copy h3 { font-size: 1.5rem; line-height: 1.5; color: #244d41; margin: 0 0 20px; }
+.next-year-copy h3 > span { display: block; font-size: 1.1rem; margin-top: 8px; }
+.next-year-copy p { margin: 14px 0; }
+.next-year-note { margin: 28px 0 0; border-top: 1px solid #c2d5c9; padding-top: 20px; font-size: .9rem; color: #4a6858; text-align: left; }
+.next-year-note > span { display: block; }
+.next-year-tabs button:focus-visible, .next-year-panel:focus-visible { outline: 3px solid #8a5b47; outline-offset: 4px; }
+@media (max-width:760px) {
+  body.home-revamp.island-refresh .mm25-current-board.next-year-edit { padding: 32px 20px; margin: 40px 0; }
+  .next-year-heading h2 { font-size: 1.5rem; }
+  .next-year-heading h2 > span { font-size: 1.1rem; }
+  .next-year-tabs button { padding: 12px 8px; min-height: 120px; font-size: .95rem; }
+  .next-year-tabs small { font-size: .85rem; }
+  .next-year-panel { grid-template-columns: 1fr; gap: 24px; }
+  .next-year-panel img { height: 220px; }
+  .next-year-copy { min-height: 440px; }
+  .next-year-copy h3 { font-size: 1.3rem; }
+}
 
 /* Motion adds feedback, never a hidden prerequisite for reading a page. */
 body.modern-effects-ready::after, .living-card-shine { display: none !important; }
