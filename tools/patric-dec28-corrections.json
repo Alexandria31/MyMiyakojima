@@ -1,0 +1,12 @@
+{
+  "source": "User-provided patric-listing-fixes-dec28.md (client reply dated 2026-12-28)",
+  "applied": "2026-12-29",
+  "pages": ["miyakojima-tours.html#ilove-miyakojima", "recommended.html#marine"],
+  "changes": [
+    "Yabiji minimum is four adults; children do not count towards the adult minimum.",
+    "Numbered all ten tours to clarify the existing price and child-discount references.",
+    "Kept the supplied charter prices and 30 percent under-10 discount unchanged.",
+    "Added explicit AI Assistant links and completed the company postal address.",
+    "Expanded the marine summary with Ikema base and departure point, 09:45 Yabiji meeting, named tour range and beginner-friendly wording."
+  ]
+}
